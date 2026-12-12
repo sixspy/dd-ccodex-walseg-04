@@ -89,4 +89,20 @@ CREATE TABLE IF NOT EXISTS quarantine_rows (
     created_at TEXT NOT NULL,
     FOREIGN KEY(volume_id) REFERENCES segment_volumes(id)
 );
+
+-- 切口 04 正式页脚台账：同序（同段同 LSN）页脚只允许首脚推进一次。
+-- 唯一索引是段卷推进计数面的最终兜底，并发争用同序页脚时第二笔必被数据库硬拒。
+CREATE TABLE IF NOT EXISTS formal_footer_ledger (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    volume_id INTEGER NOT NULL,
+    seg_no INTEGER NOT NULL,
+    lsn INTEGER NOT NULL,
+    job_key TEXT NOT NULL,
+    page_index INTEGER NOT NULL,
+    created_at TEXT NOT NULL,
+    FOREIGN KEY(volume_id) REFERENCES segment_volumes(id)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS ux_formal_footer_once
+    ON formal_footer_ledger(volume_id, seg_no, lsn);
 """

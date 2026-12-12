@@ -28,11 +28,11 @@ window.WalsegDecodeBench = {
         <div v-for="p in pages" :key="p.index" class="theme-line-2" style="margin-bottom:8px">
           <span :class="p.ok ? 'tag-ok' : 'tag-bad'">#{{ p.index }}</span>
           <span v-if="p.ok"> LSN {{ p.lsn }} · 记录 {{ p.records.length }}</span>
-          <span v-else> {{ p.error_code }}</span>
+          <span v-else> {{ p.error_code }}<template v-if="p.duplicate"> · 同序次脚硬拒（甲路径：仅首脚推进）</template></span>
         </div>
       </div>
       <div>
-        <h3 class="muted">登记故障（未接线）</h3>
+        <h3 class="muted">登记故障（切口 04 已接线）</h3>
         <div class="fault-grid">
           <div v-for="f in faults" :key="f.slug" class="fault-card">
             <strong>{{ f.cut_id }}. {{ f.title }}</strong><br/>

@@ -24,3 +24,9 @@ PAGE_TYPE_QUARANTINE = 0x7F
 FLAG_COMPRESSED = 0x01
 FLAG_PARTIAL_FLUSH = 0x02
 FLAG_DUAL_FOOTER = 0x04
+
+# 同序双页脚冲突错误码（切口 04 / 页型 0xa4）。
+# 甲路径裁定：同序仅首脚推进正式段卷，第二脚硬拒、不留草稿。
+ERR_DUAL_FOOTER = "DUAL_FOOTER"
+# 正式段卷对同序页脚零增第二笔的日志审计动作（区别于合规前进 ingest）。
+JOURNAL_DUAL_FOOTER_REJECT = "dual_footer_reject"
